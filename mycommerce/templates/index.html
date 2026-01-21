@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>mon commerce</title>
+    <!-- MDB icon -->
+    <link rel="icon" href="img/mdb-favicon.ico" type="image/x-icon" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <!-- Google Fonts Roboto -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+    />
+    <!-- MDB -->
+    <link rel="stylesheet" href="{% static 'css/mdb.min.css' %}" />
+  </head>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <body>
+    <h1 class="text-center">BIENVENUE SUR NOTRE SITE WEB DE COMMERCE</h1>
+    <div class="container">
+      <div class="row">
+      {% for article in liste_articles %}
+      
+        <div class="card col-3 ml-3">
+          <div class="bg-image hover-overlay" data-mdb-ripple-init data-mdb-ripple-color="light">
+            <img src="{{article.image.url}}" class="img-fluid" style="height: 200px;"/>
+            <a href="#!">
+              <div class="mask" style="background-color: rgba(251, 251, 251, 0.15);"></div>
+            </a>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">{{article.title}}</h5>
+            <p class="card-text">{{article.desc|truncatewords:8}}</p>
+            <p class="card-text">Publie il y a {{article.created_at|timesince}}</p>
+            <a href="#!" class="btn btn-primary" data-mdb-ripple-init>Button</a>
+     
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#maModal">
+  Ouvrir la modal
+</button>
+
+    <div class="modal fade" id="maModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Ajouter les information de votre choix</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        Contenu de la fenêtre modale... <br>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Quidem <br>
+        fugit nisi velit, expedita quibusdam quos <br>
+         perferendis ab ipsa sed consequuntur possimus laudantium molestiae. Facere, quos.
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+     
+
+
+
+
+    <!-- MDB -->
+    <script type="text/javascript" src="{% static 'js/mdb.umd.min.js' %}"></script>
+    <!-- Custom scripts -->
+    <script type="text/javascript"></script>
+  </body>
+</html>
+
+
+
